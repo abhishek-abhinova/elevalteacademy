@@ -109,7 +109,7 @@ export default function CoursesPage() {
         {/* Full Bleed Clean AI Background Image */}
         <div className="absolute inset-0 z-0">
           <img 
-            src="/courses_hero_eye_catching.jpg" 
+            src="/course1.jpeg" 
             alt="ElevAIte Executive AI & Cloud Architecture" 
             className="w-full h-full object-cover opacity-85 filter brightness-95 contrast-105"
           />
@@ -128,7 +128,7 @@ export default function CoursesPage() {
           >
             <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
             <span className="text-cyan-300 text-xs sm:text-sm font-bold tracking-wider uppercase font-display">
-              Designed For Working Professionals
+              ENTERPRISE LEARNING PARTNER
             </span>
           </motion.div>
 
@@ -138,9 +138,10 @@ export default function CoursesPage() {
             animate={{ opacity: 1, y: 0 }}
             className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white mb-4 tracking-tight leading-tight drop-shadow-md"
           >
-            Executive Masterclasses &{' '}
+            Custom Learning Solutions
+{' '}
             <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
-              Certifications
+            Built Around Your Business
             </span>
           </motion.h1>
 
@@ -150,7 +151,7 @@ export default function CoursesPage() {
             transition={{ delay: 0.15 }}
             className="text-slate-200 text-base sm:text-xl max-w-2xl mx-auto font-sans leading-relaxed drop-shadow-sm"
           >
-            Empowering tech engineers and leads with production-ready skills, flexible weekend live sessions, and 1-on-1 mentorship from top MNC leaders.
+            We partner with enterprises to design tailored learning programs that address workforce skill gaps, accelerate digital transformation, and deliver measurable business outcomes.
           </motion.p>
 
         </div>
