@@ -55,7 +55,7 @@ export default function Footer() {
                   <motion.button whileHover={{ scale: 1.04 }}
                     className="btn-primary w-full sm:w-auto px-7 py-3 flex items-center justify-center gap-2 text-sm cursor-pointer"
                   >
-                    <span>Explore Enterprise courses</span>
+                    <span>Explore Enterprise Courses</span>
                     <ArrowRight size={20} />
                   </motion.button>
                 </Link>
