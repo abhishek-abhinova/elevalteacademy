@@ -33,52 +33,5 @@ function PartnerLogo({ partner }) {
 export default function TrustedBy() {
   const doubledPartners = [...partners, ...partners, ...partners]
 
-  return (
-    <section className="py-16 sm:py-20 bg-slate-50/60 border-b border-slate-200/60 relative overflow-hidden">
-      {/* Background Decorative Blur Orbs */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-72 h-72 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-            Learners From World-Class Tech Enterprises
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 tracking-tight">
-            Trusted by Professionals Working At Top Companies
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600 font-sans">
-            Engineers, technical leads, and data architects from leading global corporations choose ElevAIte Academy to stay ahead of the technology curve.
-          </p>
-        </motion.div>
-
-        {/* Marquee Row */}
-        <div className="relative overflow-hidden py-2 mb-4">
-          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-slate-50/80 via-slate-50/60 to-transparent z-20 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-slate-50/80 via-slate-50/60 to-transparent z-20 pointer-events-none" />
-
-          <motion.div
-            className="flex gap-4 sm:gap-6 items-center"
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-            style={{ width: 'max-content' }}
-          >
-            {doubledPartners.map((partner, i) => (
-              <PartnerLogo key={`row1-${i}`} partner={partner} />
-            ))}
-          </motion.div>
-        </div>
-
-      </div>
-    </section>
-  )
+    
 }

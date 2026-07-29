@@ -55,8 +55,8 @@ export default function Footer() {
                   <motion.button whileHover={{ scale: 1.04 }}
                     className="btn-primary w-full sm:w-auto px-7 py-3 flex items-center justify-center gap-2 text-sm cursor-pointer"
                   >
-                    <span>Explore Enterprise Tracks</span>
-                    <ArrowRight size={15} />
+                    <span>Explore Enterprise courses</span>
+                    <ArrowRight size={20} />
                   </motion.button>
                 </Link>
               </div>
@@ -72,12 +72,13 @@ export default function Footer() {
           {/* Brand — full width on mobile */}
           <div className="col-span-2 lg:col-span-2">
             <Link to="/" className="inline-block mb-3">
-              <img
-                src="/logoacademy.png"
-                alt="ElevAIte Academy"
-                className="h-9 sm:h-12 w-auto object-contain"
-                style={{ filter: 'drop-shadow(0 0 12px rgba(6,182,212,0.5)) drop-shadow(0 0 24px rgba(37,99,235,0.3))' }}
-              />
+              <div className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 shadow-[0_10px_40px_rgba(15,23,42,0.12)] border border-slate-200/80">
+  <img
+    src="/logoacademy.png"
+    alt="ElevAIte Academy"
+    className="h-10 sm:h-14 md:h-16 w-auto object-contain"
+  />
+</div>
             </Link>
             <p className="text-cyan-400 text-xs font-bold font-display uppercase tracking-wider mb-3">
               Learn. Elevate. Transform.
@@ -89,8 +90,8 @@ export default function Footer() {
             {/* Contact Specs */}
             <div className="space-y-2.5">
               <div className="flex items-center gap-3 text-white/70 text-xs font-sans">
-                <User size={13} className="text-amber-400 flex-shrink-0" />
-                <span>{contactDetails.leadName} ({contactDetails.leadTitle})</span>
+                
+                
               </div>
               <a href={`tel:${contactDetails.phone}`} className="flex items-center gap-3 text-white/60 hover:text-white transition-colors text-xs font-sans">
                 <Phone size={13} className="text-emerald-400 flex-shrink-0" />{contactDetails.phone}

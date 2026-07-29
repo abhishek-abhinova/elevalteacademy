@@ -114,7 +114,7 @@ export default function Hero() {
             >
               <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse flex-shrink-0" />
               <span className="text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide uppercase font-display">
-                A Fresh Look At Enterprise AI Skilling
+                A  Fresh  Look  At  Enterprise  AI  Skilling
               </span>
             </motion.div>
 
@@ -139,8 +139,8 @@ export default function Hero() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <span>Explore Enterprise Tracks</span>
-                  <ArrowRight size={17} />
+                  <span>Explore Enterprise Courses</span>
+                  <ArrowRight size={20} />
                 </motion.button>
               </Link>
 

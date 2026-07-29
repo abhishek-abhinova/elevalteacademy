@@ -2,6 +2,22 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Star, Quote, Sparkles, ChevronLeft, ChevronRight, CheckCircle2, ShieldCheck, Briefcase } from 'lucide-react'
 import { usePublishedTestimonials } from '../lib/useStore'
+import { partners } from '../data/data'
+
+
+
+function PartnerLogo({ partner }) {
+  const [imgError, setImgError] = useState(false)
+  return (
+    <div className="flex-shrink-0 group">
+      <div className="h-16 px-6 sm:px-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-blue-500/40 flex items-center justify-center transition-all duration-300">
+        {!imgError ? (
+          <img src={partner.logo} alt={partner.name} onError={() => setImgError(true)} className="h-8 w-auto max-w-[130px] object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"/>
+        ) : <span className="font-semibold text-slate-700">{partner.name}</span>}
+      </div>
+    </div>
+  )
+}
 
 export default function Testimonials() {
   const testimonials = usePublishedTestimonials()
@@ -37,6 +53,7 @@ export default function Testimonials() {
   }
 
   const current = testimonials[currentIndex] || testimonials[0]
+  const doubledPartners = [...partners, ...partners, ...partners]
 
   return (
     <section className="py-20 sm:py-24 bg-slate-50/60 border-b border-slate-200/60 overflow-hidden relative select-none">
@@ -191,6 +208,18 @@ export default function Testimonials() {
         </div>
 
       </div>
+
+      <div className="mt-20">
+        
+        <div className="relative overflow-hidden py-4">
+          <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-slate-50 to-transparent z-20 pointer-events-none"/>
+          <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-slate-50 to-transparent z-20 pointer-events-none"/>
+          <motion.div className="flex items-center gap-6" animate={{x:['0%','-50%']}} transition={{duration:28,repeat:Infinity,ease:'linear'}} style={{width:'max-content'}}>
+            {doubledPartners.map((partner,index)=><PartnerLogo key={index} partner={partner} />)}
+          </motion.div>
+        </div>
+      </div>
+
     </section>
   )
 }
