@@ -1,128 +1,287 @@
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
-import { CheckCircle, Target, Eye, Heart } from 'lucide-react'
-import { trainers } from '../data/data'
+import { useEffect, useState } from 'react'
+import {
+  Sparkles, CheckCircle2, Trophy, ArrowRight, Globe,
+  Zap, Heart
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
+import {
+  companySnapshot, enterpriseDifferentiators, ldChallenges,
+  emergingTechDomains, caseStudies
+} from '../data/data'
 
-const values = [
-  { icon: Target, title: 'Mission', desc: 'To democratize quality education and make world-class tech skills accessible to every professional in India and beyond.', color: 'from-blue-500 to-cyan-500' },
-  { icon: Eye, title: 'Vision', desc: 'To become India\'s most trusted AI-focused EdTech platform, producing the next generation of tech leaders.', color: 'from-purple-500 to-blue-500' },
-  { icon: Heart, title: 'Values', desc: 'Excellence, integrity, innovation, and student-first approach in everything we do.', color: 'from-orange-400 to-pink-500' },
-]
+function AnimatedCounter({ value }) {
+  const [displayValue, setDisplayValue] = useState('0')
+
+  useEffect(() => {
+    const match = value.match(/^([^\d]*)([\d,.]+)(.*)$/)
+    if (!match) {
+      setDisplayValue(value)
+      return
+    }
+
+    const prefix = match[1]
+    const target = parseFloat(match[2].replace(/,/g, ''))
+    const suffix = match[3]
+
+    let startTime = null
+    const duration = 1800
+
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp
+      const progress = Math.min((timestamp - startTime) / duration, 1)
+      const easeProgress = 1 - Math.pow(1 - progress, 3)
+      const current = Math.floor(easeProgress * target)
+      setDisplayValue(`${prefix}${current.toLocaleString()}${suffix}`)
+      if (progress < 1) requestAnimationFrame(animate)
+      else setDisplayValue(value)
+    }
+
+    const animFrame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(animFrame)
+  }, [value])
+
+  return <span>{displayValue}</span>
+}
 
 export default function AboutPage() {
   return (
     <>
       <Helmet>
-        <title>About Us | ElevAIte Academy</title>
-        <meta name="description" content="Learn about ElevAIte Academy's mission to transform careers through AI-focused education." />
+        <title>About Us — A Global Corporate Training Partner | ElevAIte Academy</title>
+        <meta name="description" content="ElevAIte Academy is a global corporate training partner headquartered in Bangalore, India with 15+ years of expertise, 200K+ learners trained, and 800+ corporate clients worldwide." />
       </Helmet>
 
-      {/* Hero */}
-      <section className="hero-bg pt-32 pb-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-              <span className="inline-block glass text-cyan-300 text-sm font-semibold px-4 py-2 rounded-full mb-6 font-[Poppins]">
-                About ElevAIte Academy
-              </span>
-              <h1 className="font-[Poppins] font-extrabold text-5xl text-white mb-6 leading-tight">
-                Transforming Careers Through <span className="gradient-text">AI-Powered</span> Education
+      {/* ── 1. Hero Banner ── */}
+      <section className="hero-bg pt-32 sm:pt-36 pb-20 sm:pb-24 relative overflow-hidden select-none">
+        {/* Ambient Glow Orbs */}
+        <div className="absolute top-1/4 -left-20 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.25)_0%,transparent_70%)] blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.2)_0%,transparent_70%)] blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Column Text */}
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }} 
+              animate={{ opacity: 1, x: 0 }} 
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-7 text-center lg:text-left"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 backdrop-blur-xl shadow-[0_0_20px_rgba(6,182,212,0.2)] mb-6">
+                <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
+                <span className="text-cyan-300 text-xs sm:text-sm font-semibold tracking-wider uppercase font-display">
+                  Company Snapshot • Learn. Elevate. Transform.
+                </span>
+              </div>
+
+              <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white mb-6 leading-tight tracking-tight">
+                A Global Corporate{' '}
+                <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+                  Training Partner
+                </span>
               </h1>
-              <p className="text-white/70 text-lg leading-relaxed font-[Inter] mb-8">
-                Founded with a vision to bridge the gap between industry demands and professional skills, ElevAIte Academy has been at the forefront of tech education since its inception. We combine cutting-edge curriculum with expert mentorship to deliver real career outcomes.
+
+              <p className="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed font-sans mb-8 max-w-2xl mx-auto lg:mx-0">
+                Headquartered in Bangalore, India — serving 800+ corporate clients worldwide with enterprise upskilling, reskilling, and emerging-technology training.
               </p>
-              <div className="flex gap-4">
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Link to="/courses">
-                  <button className="btn-primary px-8 py-3"><span>Explore Courses</span></button>
+                  <motion.button 
+                    whileHover={{ scale: 1.03 }} 
+                    whileTap={{ scale: 0.97 }}
+                    className="btn-primary w-full sm:w-auto px-8 py-4 text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(37,99,235,0.4)] cursor-pointer"
+                  >
+                    <span>Explore Enterprise Tracks</span>
+                    <ArrowRight size={16} />
+                  </motion.button>
                 </Link>
                 <Link to="/contact">
-                  <button className="btn-outline px-8 py-3">Contact Us</button>
+                  <motion.button 
+                    whileHover={{ scale: 1.03 }} 
+                    whileTap={{ scale: 0.97 }}
+                    className="btn-outline w-full sm:w-auto px-8 py-4 text-sm font-semibold border-slate-600 hover:border-white cursor-pointer"
+                  >
+                    Request Corporate Proposal
+                  </motion.button>
                 </Link>
               </div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" alt="Team" className="w-full h-96 object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* Mission/Vision/Values */}
-      <section className="section-pad bg-[#F8FAFC]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
-            {values.map((v, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-3xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-              >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${v.color} flex items-center justify-center mb-6`}>
-                  <v.icon size={24} className="text-white" />
-                </div>
-                <h3 className="font-[Poppins] font-bold text-navy text-xl mb-3">{v.title}</h3>
-                <p className="text-gray-500 font-[Inter] leading-relaxed">{v.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Story */}
-      <section className="section-pad bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <h2 className="font-[Poppins] font-extrabold text-4xl text-navy mb-6">Our Story</h2>
-              <div className="space-y-4 text-gray-600 font-[Inter] leading-relaxed">
-                <p>ElevAIte Academy was born from a simple observation: the gap between what universities teach and what industries need is growing wider every year. Our founders, seasoned tech professionals from companies like Google, Microsoft, and Amazon, decided to bridge this gap.</p>
-                <p>We started with a single AI course and a handful of students. Today, we've trained 5000+ professionals across India, with alumni placed in top companies worldwide. Our secret? We don't just teach — we mentor, guide, and support until you achieve your career goals.</p>
-                <p>Every course is co-designed with industry partners, every instructor is an active practitioner, and every student gets personalized attention. That's the ElevAIte difference.</p>
-              </div>
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                {[['2020', 'Founded'], ['5000+', 'Alumni'], ['50+', 'Partners'], ['95%', 'Placement Rate']].map(([val, label]) => (
-                  <div key={label} className="bg-blue-50 rounded-2xl p-4 text-center">
-                    <div className="font-[Poppins] font-extrabold text-2xl text-blue-600">{val}</div>
-                    <div className="text-gray-500 text-sm font-[Inter]">{label}</div>
+            {/* Right Column Visual Showcase */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }} 
+              animate={{ opacity: 1, scale: 1 }} 
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="lg:col-span-5 relative"
+            >
+              <div className="relative rounded-3xl overflow-hidden border border-cyan-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                <img 
+                  src="/about_hero_ai.jpg" 
+                  alt="ElevAIte Global Enterprise Training Hub" 
+                  className="w-full h-80 sm:h-[420px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                
+                <div className="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-xl border border-cyan-500/30 rounded-2xl p-4 flex items-center justify-between text-white">
+                  <div>
+                    <div className="text-xs font-semibold text-cyan-300 font-display flex items-center gap-1.5">
+                      <Globe className="w-4 h-4 text-cyan-400" /> Bangalore HQ • Global Reach
+                    </div>
+                    <div className="text-xs text-slate-400 font-sans mt-0.5">Serving Enterprise Clients Worldwide</div>
                   </div>
-                ))}
+                  <div className="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full text-xs font-bold font-mono">
+                    800+ Corporates
+                  </div>
+                </div>
               </div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&q=80" alt="Our story" className="rounded-3xl shadow-xl w-full h-96 object-cover" />
-            </motion.div>
+
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="section-pad bg-[#F8FAFC]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="font-[Poppins] font-extrabold text-4xl text-navy mb-4">Meet Our <span className="gradient-text-blue">Expert Team</span></h2>
-            <p className="text-gray-500 text-lg font-[Inter]">Industry practitioners who bring real-world experience to every session.</p>
-          </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {trainers.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-                <img src={t.image} alt={t.name} className="w-full h-56 object-cover" loading="lazy" />
-                <div className="p-5">
-                  <h3 className="font-[Poppins] font-bold text-navy">{t.name}</h3>
-                  <p className="text-blue-600 text-sm font-[Inter] mb-1">{t.role}</p>
-                  <p className="text-gray-400 text-xs font-[Inter]">{t.company} • {t.exp}</p>
+      {/* ── 2. Official Snapshot Metrics Bar (With Count-Up Animations) ── */}
+      <section className="py-12 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+            <div className="p-5 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-2xs">
+              <div className="text-3xl sm:text-4xl font-black font-display text-blue-600 mb-1">
+                <AnimatedCounter value={companySnapshot.yearsExpertise} />
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-slate-700 font-display">Years of Expertise</div>
+            </div>
+            <div className="p-5 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-2xs">
+              <div className="text-3xl sm:text-4xl font-black font-display text-cyan-600 mb-1">
+                <AnimatedCounter value={companySnapshot.learnersTrained} />
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-slate-700 font-display">Learners Trained</div>
+            </div>
+            <div className="p-5 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-2xs">
+              <div className="text-3xl sm:text-4xl font-black font-display text-emerald-600 mb-1">
+                <AnimatedCounter value={companySnapshot.corporateClients} />
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-slate-700 font-display">Corporate Clients</div>
+            </div>
+            <div className="p-5 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-2xs">
+              <div className="text-3xl sm:text-4xl font-black font-display text-purple-600 mb-1">
+                <AnimatedCounter value={companySnapshot.expertInstructors} />
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-slate-700 font-display">Expert Instructors</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. What We Bring & Our Culture (Deck Page 2) ── */}
+      <section className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+            
+            {/* What We Bring Box */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm"
+            >
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold text-xs uppercase tracking-wider mb-4 font-display">
+                <Zap size={14} className="text-blue-600" /> What We Bring
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 mb-6">
+                Enterprise-Grade Capability & Cloud Infrastructure
+              </h2>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-slate-700 text-xs sm:text-sm font-sans font-medium leading-relaxed">
+                    <strong>200+ industry-designed certification programs</strong> across Big Data, AI/ML, Cloud, DevOps & Cybersecurity.
+                  </p>
                 </div>
-              </motion.div>
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-slate-700 text-xs sm:text-sm font-sans font-medium leading-relaxed">
+                    <strong>AI-powered learning</strong> with customized curriculum and flexible delivery models.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-slate-700 text-xs sm:text-sm font-sans font-medium leading-relaxed">
+                    <strong>Enterprise-grade LMS and 24x7 cloud labs</strong> for hands-on, real-world practice.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Our Culture Box */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm"
+            >
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-50 text-cyan-700 font-bold text-xs uppercase tracking-wider mb-4 font-display">
+                <Heart size={14} className="text-cyan-600" /> Our Culture
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 mb-6">
+                Guided by Skill, Expertise & Purpose
+              </h2>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-slate-700 text-xs sm:text-sm font-sans font-medium leading-relaxed">
+                    <strong>We respect skill, knowledge and common sense</strong> — not hierarchy.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-slate-700 text-xs sm:text-sm font-sans font-medium leading-relaxed">
+                    <strong>Industry expert mentors and SMEs</strong> guide every cohort we train.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-slate-700 text-xs sm:text-sm font-sans font-medium leading-relaxed">
+                    <strong>A vision to build a more just, prosperous world</strong> through continuous learning.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. Why Corporates Choose Us (8 Differentiators - Deck Page 4) ── */}
+      <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <span className="text-blue-600 font-display font-bold text-xs uppercase tracking-wider">Our Differentiators</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 mt-1 mb-3">
+              Why Corporates Choose Us
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base font-sans">
+              Designed, delivered, and measured to solve recurring enterprise upskilling challenges.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {enterpriseDifferentiators.map((d, i) => (
+              <div key={i} className="bg-slate-50/80 rounded-3xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-lg hover:bg-white transition-all">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-4">
+                  <d.Icon size={24} />
+                </div>
+                <h3 className="font-display font-bold text-slate-900 text-base mb-2">{d.title}</h3>
+                <p className="text-slate-500 text-xs font-sans leading-relaxed">{d.desc}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
+
     </>
   )
 }

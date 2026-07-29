@@ -1,25 +1,61 @@
 @import "tailwindcss";
 
 @theme {
-  --font-poppins: 'Poppins', sans-serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Brand — one blue family, used with restraint */
+  --color-ink: #0A1628;
   --color-navy: #0B1F3A;
   --color-royal: #2563EB;
   --color-cyan: #06B6D4;
-  --color-orange: #F59E0B;
+  --color-amber: #F59E0B;
   --color-bg: #F8FAFC;
   --color-dark: #09121F;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Inter', sans-serif;
   background: #F8FAFC;
-  color: #0B1F3A;
+  color: #0F172A;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display type: tighter tracking reads more editorial than default */
+.font-display { letter-spacing: -0.022em; }
+h1, h2, h3, h4 { letter-spacing: -0.022em; }
+
+/* ── Icon tiles — replaces emoji. Tinted, not rainbow-gradient ──
+   Dynamic Tailwind classes (bg-${x}-50) can't be statically extracted,
+   so these live in CSS and are selected by an `accent` key in the data. */
+.icon-tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 14px; flex-shrink: 0;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), background-color .3s;
+}
+.icon-tile--blue   { background: #EFF6FF; color: #2563EB; }
+.icon-tile--cyan   { background: #ECFEFF; color: #0E7490; }
+.icon-tile--indigo { background: #EEF2FF; color: #4F46E5; }
+.icon-tile--amber  { background: #FFFBEB; color: #B45309; }
+.icon-tile--slate  { background: #F1F5F9; color: #475569; }
+.icon-tile--teal   { background: #F0FDFA; color: #0F766E; }
+
+.group:hover .icon-tile--blue   { background: #DBEAFE; }
+.group:hover .icon-tile--cyan   { background: #CFFAFE; }
+.group:hover .icon-tile--indigo { background: #E0E7FF; }
+.group:hover .icon-tile--amber  { background: #FEF3C7; }
+.group:hover .icon-tile--slate  { background: #E2E8F0; }
+.group:hover .icon-tile--teal   { background: #CCFBF1; }
+
+/* On dark sections */
+.icon-tile--onDark {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #67E8F9;
 }
 
 /* ── Scrollbar ── */
@@ -59,6 +95,23 @@ body {
 .gradient-text-blue {
   background: linear-gradient(135deg,#2563EB,#06B6D4);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+/* On dark navy the mid-blue reads muddy — lift both stops */
+.gradient-text-cool {
+  background: linear-gradient(135deg,#60A5FA,#22D3EE);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* Eyebrow badge — light and on-dark variants */
+.eyebrow {
+  display: inline-block; border-radius: 9999px;
+  padding: 7px 16px; font-size: 12px; font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.01em;
+}
+.eyebrow--onDark {
+  background: rgba(34,211,238,0.10);
+  border: 1px solid rgba(34,211,238,0.22);
+  color: #67E8F9;
 }
 
 /* ── Buttons ── */
@@ -121,6 +174,10 @@ body {
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 20s linear infinite; }
@@ -199,11 +256,25 @@ body {
 
 /* ── Stat card ── */
 .stat-card {
-  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 20px; padding: clamp(20px,4vw,32px) clamp(16px,3vw,24px);
-  text-align: center; transition: all 0.3s;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 20px; padding: clamp(22px,4vw,32px) clamp(16px,3vw,24px);
+  text-align: center;
+  transition: background .3s, border-color .3s;
 }
-.stat-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+/* hairline accent that reveals on hover */
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+  background: linear-gradient(90deg, transparent, #22D3EE, transparent);
+  opacity: 0; transition: opacity .35s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(34,211,238,0.30); }
+.stat-card:hover::before { opacity: 1; }
+.stat-card:hover .icon-tile--onDark { background: rgba(34,211,238,0.14); border-color: rgba(34,211,238,0.35); }
+
+/* Tabular figures stop the counter jittering as digits animate */
+.stat-value { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
 
 /* ── Fluid headings ── */
 .h-display { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; }

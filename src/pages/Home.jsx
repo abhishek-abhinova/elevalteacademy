@@ -3,22 +3,16 @@ import Hero from '../components/Hero'
 import TrustedBy from '../components/TrustedBy'
 import Courses from '../components/Courses'
 import Categories from '../components/Categories'
-import WhyChoose from '../components/WhyChoose'
-import LearningProcess from '../components/LearningProcess'
-import Stats from '../components/Stats'
+import DeliveryWorkflow from '../components/DeliveryWorkflow'
 import Testimonials from '../components/Testimonials'
-import Trainers from '../components/Trainers'
 import Blog from '../components/Blog'
-import FAQ from '../components/FAQ'
-import CTABanner from '../components/CTABanner'
-import Contact from '../components/Contact'
 
 export default function Home() {
   return (
     <>
       <Helmet>
-        <title>ElevAIte Academy | Upskill. Reskill. ElevAIte Your Career.</title>
-        <meta name="description" content="India's premier AI-focused EdTech platform. Learn AI, Data Science, Cloud Computing, Cyber Security and more with expert mentors and placement support." />
+        <title>ElevAIte Academy | Executive AI Upskilling for Working Professionals</title>
+        <meta name="description" content="India's premier AI-focused EdTech platform for working professionals. Master AI, Data Science, Cloud Architecture, Cyber Security with expert mentors." />
         <meta name="keywords" content="ElevAIte Academy, AI courses, Data Science, Cloud Computing, Cyber Security, EdTech India, online learning, career upskilling" />
         <meta property="og:title" content="ElevAIte Academy | Upskill. Reskill. ElevAIte Your Career." />
         <meta property="og:description" content="India's premier AI-focused EdTech platform. Expert-led programs for professionals who want to grow faster." />
@@ -45,15 +39,9 @@ export default function Home() {
       <TrustedBy />
       <Courses />
       <Categories />
-      <WhyChoose />
-      <LearningProcess />
-      <Stats />
+      <DeliveryWorkflow />
       <Testimonials />
-      <Trainers />
       <Blog />
-      <FAQ />
-      <CTABanner />
-      <Contact />
     </>
   )
 }

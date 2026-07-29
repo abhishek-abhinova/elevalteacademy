@@ -6,13 +6,11 @@ export default function ContactPage() {
   return (
     <>
       <Helmet>
-        <title>Contact Us | ElevAIte Academy</title>
-        <meta name="description" content="Get in touch with ElevAIte Academy for course inquiries, free counseling, and career guidance." />
+        <title>Contact Us — Request 1-on-1 Program Consultation | ElevAIte Academy</title>
+        <meta name="description" content="Get in touch with ElevAIte Academy for course inquiries, 1-on-1 executive consultation, and program details." />
       </Helmet>
-      <div className="pt-20">
-        <Contact />
-        <FAQ />
-      </div>
+      <Contact />
+      <FAQ />
     </>
   )
 }

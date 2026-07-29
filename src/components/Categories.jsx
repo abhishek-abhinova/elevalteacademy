@@ -1,68 +1,71 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ArrowUpRight, Sparkles } from 'lucide-react'
 import { categories } from '../data/data'
-
-const colors = [
-  'from-blue-500 to-cyan-400',
-  'from-purple-500 to-blue-500',
-  'from-cyan-500 to-teal-400',
-  'from-red-500 to-orange-400',
-  'from-orange-400 to-pink-500',
-  'from-pink-500 to-rose-400',
-  'from-green-500 to-teal-400',
-  'from-indigo-500 to-purple-500',
-  'from-yellow-400 to-orange-500',
-  'from-teal-500 to-cyan-400',
-  'from-violet-500 to-purple-400',
-  'from-blue-600 to-indigo-500',
-]
 
 export default function Categories() {
   return (
-    <section className="section-pad bg-white">
+    <section className="py-20 sm:py-24 bg-slate-50/60 border-b border-slate-200/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center max-w-2xl mx-auto mb-12"
         >
-          <span className="inline-block bg-cyan-50 text-cyan-600 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full mb-4 font-[Poppins]">
-            Explore by Domain
-          </span>
-          <h2 className="font-[Poppins] font-extrabold h-section text-[#0B1F3A] mb-4">
-            Learning <span className="gradient-text-blue">Categories</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-50 border border-cyan-200/80 text-cyan-700 text-xs font-semibold uppercase tracking-wider mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-cyan-600" />
+            Explore Specializations
+          </div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3">
+            Accelerate in <span className="gradient-text-blue">In-Demand Domains</span>
           </h2>
-          <p className="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto font-[Inter] px-2">
-            From AI to leadership — find the domain that accelerates your career.
+          <p className="text-slate-600 text-base font-sans">
+            Choose your learning track and build specialized expertise targeted by Fortune 500 recruiters.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+        {/* Categories Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {categories.map((cat, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              whileHover={{ y: -6, scale: 1.04 }}
+              transition={{ delay: i * 0.04 }}
+              whileHover={{ y: -4 }}
               className="group cursor-pointer"
             >
               <Link to="/courses">
-                <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all duration-300 flex flex-col items-center text-center gap-3">
-                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${colors[i % colors.length]} flex items-center justify-center text-2xl sm:text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                    {cat.icon}
+                <div className="relative bg-white rounded-2xl p-5 h-full border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-blue-500/40 transition-all duration-300 flex flex-col items-start text-left gap-3.5 overflow-hidden">
+                  
+                  {/* Arrow Icon */}
+                  <ArrowUpRight
+                    size={16}
+                    className="absolute top-4 right-4 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
+                  />
+
+                  {/* Icon Tile */}
+                  <div className={`icon-tile icon-tile--${cat.accent} w-11 h-11 group-hover:scale-105 transition-transform`}>
+                    <cat.Icon size={20} strokeWidth={1.9} />
                   </div>
+
+                  {/* Text */}
                   <div>
-                    <div className="font-[Poppins] font-bold text-[#0B1F3A] text-xs sm:text-sm leading-tight mb-1">
+                    <h3 className="font-display font-bold text-slate-900 text-sm leading-tight mb-1 group-hover:text-blue-600 transition-colors">
                       {cat.name}
-                    </div>
-                    <div className="text-gray-400 text-xs font-[Inter]">{cat.count} Courses</div>
+                    </h3>
+                    <p className="text-slate-400 text-xs font-sans font-medium">{cat.count} Active Courses</p>
                   </div>
                 </div>
               </Link>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   )

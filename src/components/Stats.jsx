@@ -1,12 +1,18 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import CountUp from 'react-countup'
+import { GraduationCap, BookOpen, Star, Users } from 'lucide-react'
+import * as countUp from 'react-countup'
+
+// Vite's dev-time CJS interop hands back react-countup's whole `exports` object
+// as the default export, so unwrap the inner `.default` when that happens.
+// The production build resolves the component directly.
+const CountUp = countUp.default?.default ?? countUp.default
 
 const metrics = [
-  { end: 5000, suffix: '+', label: 'Professionals Trained', icon: '👨‍🎓', color: 'from-blue-500 to-cyan-500' },
-  { end: 100,  suffix: '+', label: 'Industry Courses',      icon: '📚',   color: 'from-purple-500 to-blue-500' },
-  { end: 95,   suffix: '%', label: 'Learner Satisfaction',  icon: '⭐',   color: 'from-cyan-500 to-teal-500' },
-  { end: 50,   suffix: '+', label: 'Industry Experts',      icon: '👨‍💼', color: 'from-orange-400 to-pink-500' },
+  { end: 5000, suffix: '+', label: 'Professionals Trained', Icon: GraduationCap },
+  { end: 100,  suffix: '+', label: 'Industry Courses',      Icon: BookOpen },
+  { end: 95,   suffix: '%', label: 'Learner Satisfaction',  Icon: Star },
+  { end: 50,   suffix: '+', label: 'Industry Experts',      Icon: Users },
 ]
 
 export default function Stats() {
@@ -26,10 +32,11 @@ export default function Stats() {
           initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="text-center mb-10 sm:mb-16"
         >
-          <h2 className="font-[Poppins] font-extrabold h-section text-white mb-3 sm:mb-4">
-            Numbers That <span className="gradient-text">Speak</span>
+          <span className="eyebrow eyebrow--onDark mb-4">Our Impact</span>
+          <h2 className="font-display font-extrabold h-section text-white mb-3 sm:mb-4">
+            Numbers That <span className="gradient-text-cool">Speak</span>
           </h2>
-          <p className="text-white/60 text-base sm:text-lg font-[Inter] px-4">
+          <p className="text-white/55 text-base sm:text-lg font-sans px-4 max-w-2xl mx-auto">
             Our impact in numbers — real results, real careers transformed.
           </p>
         </motion.div>
@@ -42,16 +49,16 @@ export default function Stats() {
               whileHover={{ y: -6 }}
               className="stat-card"
             >
-              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${m.color} flex items-center justify-center text-xl sm:text-2xl mx-auto mb-3 sm:mb-4`}>
-                {m.icon}
+              <div className="icon-tile icon-tile--onDark w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-3 sm:mb-4">
+                <m.Icon size={22} strokeWidth={1.9} />
               </div>
-              <div className="text-3xl sm:text-4xl font-extrabold font-[Poppins] text-white mb-1 sm:mb-2">
+              <div className="stat-value text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold font-display text-white leading-none mb-2">
                 {inView
                   ? <CountUp end={m.end} suffix={m.suffix} duration={2.5} delay={i * 0.15} />
                   : <span>0{m.suffix}</span>
                 }
               </div>
-              <div className="text-white/60 text-xs sm:text-sm font-[Inter]">{m.label}</div>
+              <div className="text-white/55 text-xs sm:text-sm font-sans font-medium">{m.label}</div>
             </motion.div>
           ))}
         </div>
