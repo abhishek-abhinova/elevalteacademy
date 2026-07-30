@@ -280,19 +280,15 @@ export default function CoursesPage() {
                             </span>
                           )}
                         </div>
-
-                        {/* Executive Schedule Pill */}
-                        <div className="absolute bottom-3 left-3.5 bg-slate-950/85 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-[11px] font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1">
-                          <TrendingUp className="w-3 h-3 text-emerald-400" />
-                          Executive Track • Weekend Batches
-                        </div>
                       </div>
 
                       {/* Content Box */}
                       <div className="p-6 flex flex-col flex-1">
-                        <h3 className="font-display font-bold text-slate-900 text-lg mb-4 leading-snug group-hover:text-blue-600 transition-colors">
-                          {course.title}
-                        </h3>
+                        <Link to={`/course/${course.slug || createSlug(course.title)}`} className="group-hover:text-blue-600 transition-colors">
+                          <h3 className="font-display font-bold text-slate-900 text-lg mb-4 leading-snug">
+                            {course.title}
+                          </h3>
+                        </Link>
 
                         {/* Skills Badges */}
                         <div className="mb-6 flex-1">
@@ -310,17 +306,11 @@ export default function CoursesPage() {
                         </div>
 
                         {/* Actions */}
-                        <div className="flex gap-2.5 pt-2 mt-auto">
-                          <button
-                            onClick={() => setSelectedCourse(course)}
-                            className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold font-display hover:bg-slate-50 hover:border-slate-300 transition-all cursor-pointer"
-                          >
-                            View Details
-                          </button>
-                          
-                          <Link to={`/enroll/${course.slug || createSlug(course.title)}`} className="flex-1">
-                            <button className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs sm:text-sm font-semibold font-display shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
-                              <span>Enroll Now</span>
+                        <div className="pt-2 mt-auto">
+                          <Link to={`/course/${course.slug || createSlug(course.title)}`} className="w-full block">
+                            <button className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs sm:text-sm font-semibold font-display shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                              <span>View Details</span>
+                              <ArrowRight size={15} />
                             </button>
                           </Link>
                         </div>
@@ -385,124 +375,6 @@ export default function CoursesPage() {
 
         </div>
       </section>
-
-      {/* ── Interactive Course Detail Modal ── */}
-      <AnimatePresence>
-        {selectedCourse && (
-          <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={clearSelectedCourse}
-              className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
-            />
-
-            {/* Modal Dialog */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative z-10 bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 sm:p-8"
-            >
-              {/* Close Button */}
-              <button
-                onClick={clearSelectedCourse}
-                className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X size={18} />
-              </button>
-
-              {/* Modal Banner */}
-              <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 font-display mb-3">
-                <BookOpen size={16} />
-                <span>{selectedCourse.category} Executive Masterclass</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 leading-tight mb-4">
-                {selectedCourse.title}
-              </h2>
-
-              {/* Key Highlights */}
-              <div className="space-y-4 mb-6">
-                <h4 className="font-display font-bold text-slate-900 text-sm uppercase tracking-wider">Program Highlights:</h4>
-                <div className="space-y-2 text-xs sm:text-sm text-slate-600 font-sans">
-                  <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                    <span>Live 1-on-1 mentorship sessions with principal MNC architects.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                    <span>Build 5+ production-level capstone projects to strengthen your engineering portfolio.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                    <span>24/7 access to LMS session recordings, code repositories, and resources.</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Skills Tags */}
-              <div className="mb-6">
-                <h4 className="font-display font-bold text-slate-900 text-sm uppercase tracking-wider mb-2.5">Tech Stack & Tools:</h4>
-                <div className="flex flex-wrap gap-2">
-                  {(selectedCourse.skills || []).map(s => (
-                    <span key={s} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-semibold">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Program FAQs Section (Configurable per course in Admin Panel) */}
-              <div className="mb-8 pt-6 border-t border-slate-100">
-                <div className="flex items-center gap-2 mb-4">
-                  <HelpCircle className="w-4 h-4 text-blue-600" />
-                  <h4 className="font-display font-bold text-slate-900 text-sm uppercase tracking-wider">
-                    Program FAQs & Details
-                  </h4>
-                </div>
-
-                <div className="space-y-2.5">
-                  {(Array.isArray(selectedCourse.faqs) && selectedCourse.faqs.length > 0
-                    ? selectedCourse.faqs
-                    : defaultCourseFaqs
-                  ).map((faq, idx) => (
-                    <details key={idx} className="group bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
-                      <summary className="p-3.5 flex items-center justify-between font-display font-bold text-xs sm:text-sm text-slate-900 cursor-pointer select-none">
-                        <span>{faq.question}</span>
-                        <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" />
-                      </summary>
-                      <div className="px-3.5 pb-3.5 pt-1 text-xs sm:text-sm text-slate-600 font-sans border-t border-slate-100/80 leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action Bar inside Modal */}
-              <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                <button
-                  onClick={clearSelectedCourse}
-                  className="px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold font-display hover:bg-slate-50 cursor-pointer"
-                >
-                  Close Preview
-                </button>
-
-                <Link to={`/enroll/${selectedCourse.slug || createSlug(selectedCourse.title)}`} className="flex-1">
-                  <button className="btn-primary w-full py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Enroll for Upcoming Batch</span>
-                    <ArrowRight size={16} />
-                  </button>
-                </Link>
-              </div>
-
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
       {/* ── Learning Journey Section ── */}
       <LearningProcess />

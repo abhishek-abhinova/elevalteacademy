@@ -265,16 +265,15 @@ export default function BlogDetailPage() {
 
                           {/* Action Buttons */}
                           <div className="flex gap-2.5 pt-4 border-t border-slate-800/80 mt-auto">
-                            <Link to={`/enroll/${courseSlug}`} className="flex-1">
+                            <Link to={`/course/${courseSlug}`} className="flex-1">
                               <button className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-xs font-bold font-display shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                                <GraduationCap size={15} />
-                                <span>Enroll Now</span>
+                                <span>Enquire Now</span>
                               </button>
                             </Link>
 
-                            <Link to={`/courses?course=${courseSlug}`} className="flex-1">
+                            <Link to={`/course/${courseSlug}`} className="flex-1">
                               <button className="w-full py-2.5 rounded-xl border border-slate-700 hover:bg-slate-900 text-slate-300 hover:text-white text-xs font-bold font-display transition-colors cursor-pointer text-center">
-                                View Program
+                                View Details
                               </button>
                             </Link>
                           </div>

@@ -16,7 +16,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ResourcesPage = lazy(() => import('./pages/ResourcesPage'))
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
-const EnrollPage = lazy(() => import('./pages/EnrollPage'))
+const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'))
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 
@@ -122,8 +122,10 @@ function AppContent() {
             <Route path="/blog" element={<ResourcesPage />} />
             <Route path="/blog/:slug" element={<BlogDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/enroll" element={<EnrollPage />} />
-            <Route path="/enroll/:slug" element={<EnrollPage />} />
+            <Route path="/course/:slug" element={<CourseDetailPage />} />
+            <Route path="/courses/:slug" element={<CourseDetailPage />} />
+            <Route path="/enroll" element={<CoursesPage />} />
+            <Route path="/enroll/:slug" element={<CourseDetailPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
           </Routes>
         </Suspense>
